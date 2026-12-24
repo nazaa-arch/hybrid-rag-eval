@@ -242,3 +242,11 @@ python eval/run_eval.py --min-mrr 0.90 --min-grounding 0.95
 ## License
 
 MIT License — Copyright (c) 2026 Muhammad Naza Firmansyah. See [LICENSE](LICENSE).
+
+
+---
+
+## Production Case Study
+
+Hybrid retrieval (BM25 + multi-view dense vectors + RRF + cross-signal reranking), inline citation auditing, and automatic abstention patterns battle-tested in production inside an Indonesian live-commerce & digital marketing agency's AI Consultant toolkit:
+- Grounds executive summaries, root-cause diagnostics, and follow-up Q&A across multi-brand sales, ads, live commerce, product, and creator records with Indonesian e-commerce synonym canonicalization and automated citation verification.
