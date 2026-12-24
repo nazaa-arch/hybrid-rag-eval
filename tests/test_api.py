@@ -290,3 +290,24 @@ def test_provider_failure_sanitized_in_rest_and_sse(
             raw = "".join(stream_resp.iter_text())
         assert "event: error" in raw
         assert "secret stream failure" not in raw
+
+
+def test_query_with_mmr_and_grounding_audit_fields(api_client: TestClient) -> None:
+    resp = api_client.post(
+        "/v1/query",
+        json={
+            "query": "What PSI thresholds define amber and critical data drift?",
+            "mode": "hybrid",
+            "top_k": 5,
+            "use_mmr": True,
+            "mmr_lambda": 0.65,
+        },
+    )
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["abstained"] is False
+    assert payload["citation_precision"] == 1.0
+    assert payload["numeric_grounding_rate"] == 1.0
+    assert payload["violations"] == []
+    assert len(payload["claim_audits"]) >= 1
+    assert len(payload["hits"]) == 5

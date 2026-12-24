@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-20T05:12:48.680152Z",
-  "dataset_name": "hybrid-rag-eval-bilingual-v1",
+  "generated_at": "2026-12-24T13:27:04.719615Z",
+  "dataset_name": "hybrid-rag-eval-bilingual-v2",
   "total_queries": 32,
   "answerable_queries": 26,
   "unanswerable_queries": 6,
@@ -11,43 +11,145 @@
       "mode": "bm25",
       "recall_at_3": 1.0,
       "recall_at_5": 1.0,
+      "precision_at_3": 0.8974,
+      "precision_at_5": 0.8308,
       "mrr": 1.0,
       "ndcg_at_5": 0.8698,
+      "citation_precision": 1.0,
       "citation_faithfulness": 0.9999,
-      "keyword_answer_recall": 0.8301,
+      "numeric_grounding_rate": 1.0,
+      "keyword_answer_recall": 0.8013,
       "abstention_accuracy": 0.9688,
       "abstention_precision": 0.8571,
       "abstention_recall": 1.0,
-      "latency_p50_ms": 42.95,
-      "latency_p95_ms": 52.18
+      "latency_p50_ms": 180.95,
+      "latency_p95_ms": 317.77,
+      "recall_at_5_ci": {
+        "low": 0.8713,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "mrr_ci": {
+        "low": 1.0,
+        "high": 1.0,
+        "method": "bootstrap"
+      },
+      "ndcg_at_5_ci": {
+        "low": 0.8051,
+        "high": 0.9281,
+        "method": "bootstrap"
+      },
+      "citation_precision_ci": {
+        "low": 0.963,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "numeric_grounding_ci": {
+        "low": 0.9547,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "abstention_accuracy_ci": {
+        "low": 0.8426,
+        "high": 0.9945,
+        "method": "wilson"
+      }
     },
     "dense": {
       "mode": "dense",
       "recall_at_3": 1.0,
       "recall_at_5": 1.0,
+      "precision_at_3": 0.8846,
+      "precision_at_5": 0.8385,
       "mrr": 1.0,
-      "ndcg_at_5": 0.8811,
+      "ndcg_at_5": 0.875,
+      "citation_precision": 1.0,
       "citation_faithfulness": 0.9999,
-      "keyword_answer_recall": 0.8301,
+      "numeric_grounding_rate": 1.0,
+      "keyword_answer_recall": 0.8205,
       "abstention_accuracy": 0.9688,
       "abstention_precision": 0.8571,
       "abstention_recall": 1.0,
-      "latency_p50_ms": 41.62,
-      "latency_p95_ms": 58.85
+      "latency_p50_ms": 157.5,
+      "latency_p95_ms": 295.06,
+      "recall_at_5_ci": {
+        "low": 0.8713,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "mrr_ci": {
+        "low": 1.0,
+        "high": 1.0,
+        "method": "bootstrap"
+      },
+      "ndcg_at_5_ci": {
+        "low": 0.8009,
+        "high": 0.9417,
+        "method": "bootstrap"
+      },
+      "citation_precision_ci": {
+        "low": 0.963,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "numeric_grounding_ci": {
+        "low": 0.9542,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "abstention_accuracy_ci": {
+        "low": 0.8426,
+        "high": 0.9945,
+        "method": "wilson"
+      }
     },
     "hybrid": {
       "mode": "hybrid",
       "recall_at_3": 1.0,
       "recall_at_5": 1.0,
+      "precision_at_3": 0.9231,
+      "precision_at_5": 0.8538,
       "mrr": 1.0,
-      "ndcg_at_5": 0.8854,
+      "ndcg_at_5": 0.8901,
+      "citation_precision": 1.0,
       "citation_faithfulness": 0.9999,
+      "numeric_grounding_rate": 1.0,
       "keyword_answer_recall": 0.8205,
       "abstention_accuracy": 0.9688,
       "abstention_precision": 0.8571,
       "abstention_recall": 1.0,
-      "latency_p50_ms": 73.73,
-      "latency_p95_ms": 93.09
+      "latency_p50_ms": 257.87,
+      "latency_p95_ms": 513.75,
+      "recall_at_5_ci": {
+        "low": 0.8713,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "mrr_ci": {
+        "low": 1.0,
+        "high": 1.0,
+        "method": "bootstrap"
+      },
+      "ndcg_at_5_ci": {
+        "low": 0.8356,
+        "high": 0.9378,
+        "method": "bootstrap"
+      },
+      "citation_precision_ci": {
+        "low": 0.963,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "numeric_grounding_ci": {
+        "low": 0.9568,
+        "high": 1.0,
+        "method": "wilson"
+      },
+      "abstention_accuracy_ci": {
+        "low": 0.8426,
+        "high": 0.9945,
+        "method": "wilson"
+      }
     }
   },
   "per_query_results": [
@@ -70,9 +172,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.3979,
+          "confidence_score": 0.3928,
           "faithfulness_score": 1.0,
-          "latency_ms": 45.86
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 267.83
         },
         "dense": {
           "top_docs": [
@@ -83,9 +188,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.4758,
+          "confidence_score": 0.4964,
           "faithfulness_score": 1.0,
-          "latency_ms": 43.2
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 163.73
         },
         "hybrid": {
           "top_docs": [
@@ -96,9 +204,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.4758,
+          "confidence_score": 0.4964,
           "faithfulness_score": 1.0,
-          "latency_ms": 73.87
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 190.7
         }
       }
     },
@@ -121,9 +232,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.5916,
+          "confidence_score": 0.5858,
           "faithfulness_score": 1.0,
-          "latency_ms": 47.41
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 202.83
         },
         "dense": {
           "top_docs": [
@@ -134,9 +248,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.5919,
+          "confidence_score": 0.5966,
           "faithfulness_score": 1.0,
-          "latency_ms": 41.65
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 150.63
         },
         "hybrid": {
           "top_docs": [
@@ -147,9 +264,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.5919,
+          "confidence_score": 0.5966,
           "faithfulness_score": 0.9994,
-          "latency_ms": 78.54
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 209.11
         }
       }
     },
@@ -172,9 +292,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.7078,
+          "confidence_score": 0.6873,
           "faithfulness_score": 1.0,
-          "latency_ms": 48.32
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 178.42
         },
         "dense": {
           "top_docs": [
@@ -185,9 +308,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.7078,
+          "confidence_score": 0.6873,
           "faithfulness_score": 1.0,
-          "latency_ms": 49.0
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 173.88
         },
         "hybrid": {
           "top_docs": [
@@ -198,9 +324,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.7078,
+          "confidence_score": 0.6873,
           "faithfulness_score": 1.0,
-          "latency_ms": 88.5
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 261.16
         }
       }
     },
@@ -223,9 +352,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6531,
+          "confidence_score": 0.6513,
           "faithfulness_score": 1.0,
-          "latency_ms": 44.11
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 347.28
         },
         "dense": {
           "top_docs": [
@@ -236,9 +368,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6531,
+          "confidence_score": 0.6513,
           "faithfulness_score": 1.0,
-          "latency_ms": 45.12
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 171.34
         },
         "hybrid": {
           "top_docs": [
@@ -249,9 +384,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6531,
+          "confidence_score": 0.6513,
           "faithfulness_score": 1.0,
-          "latency_ms": 86.53
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 336.98
         }
       }
     },
@@ -274,9 +412,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.6314,
+          "confidence_score": 0.6296,
           "faithfulness_score": 1.0,
-          "latency_ms": 41.88
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 247.61
         },
         "dense": {
           "top_docs": [
@@ -287,9 +428,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.5698,
+          "confidence_score": 0.5707,
           "faithfulness_score": 1.0,
-          "latency_ms": 34.92
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 174.55
         },
         "hybrid": {
           "top_docs": [
@@ -300,9 +444,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.6314,
+          "confidence_score": 0.6296,
           "faithfulness_score": 1.0,
-          "latency_ms": 85.41
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 336.13
         }
       }
     },
@@ -325,9 +472,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.463,
+          "confidence_score": 0.4352,
           "faithfulness_score": 1.0,
-          "latency_ms": 51.46
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 222.51
         },
         "dense": {
           "top_docs": [
@@ -338,9 +488,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.4631,
+          "confidence_score": 0.441,
           "faithfulness_score": 1.0,
-          "latency_ms": 37.19
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 180.08
         },
         "hybrid": {
           "top_docs": [
@@ -351,9 +504,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.463,
+          "confidence_score": 0.4352,
           "faithfulness_score": 1.0,
-          "latency_ms": 70.31
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 339.19
         }
       }
     },
@@ -376,9 +532,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.4342,
+          "confidence_score": 0.4039,
           "faithfulness_score": 1.0,
-          "latency_ms": 49.89
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 195.1
         },
         "dense": {
           "top_docs": [
@@ -389,9 +548,12 @@
             "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.44,
+          "confidence_score": 0.3918,
           "faithfulness_score": 1.0,
-          "latency_ms": 42.32
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 153.13
         },
         "hybrid": {
           "top_docs": [
@@ -402,9 +564,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.44,
+          "confidence_score": 0.4039,
           "faithfulness_score": 1.0,
-          "latency_ms": 71.4
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 384.05
         }
       }
     },
@@ -427,35 +592,44 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.7674,
+          "confidence_score": 0.7352,
           "faithfulness_score": 1.0,
-          "latency_ms": 53.22
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 199.3
         },
         "dense": {
           "top_docs": [
             "ai_governance_sop",
+            "mlops_incident_runbook",
+            "mlops_incident_runbook",
             "ai_governance_sop",
-            "ai_governance_sop",
-            "rag_architecture_guide",
-            "ai_governance_sop"
+            "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.7674,
+          "confidence_score": 0.7352,
           "faithfulness_score": 1.0,
-          "latency_ms": 35.17
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 287.3
         },
         "hybrid": {
           "top_docs": [
             "ai_governance_sop",
             "ai_governance_sop",
+            "indonesia_nlp_guidelines",
             "ai_governance_sop",
-            "ai_governance_sop",
-            "indonesia_nlp_guidelines"
+            "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.7674,
+          "confidence_score": 0.7352,
           "faithfulness_score": 1.0,
-          "latency_ms": 79.58
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 347.26
         }
       }
     },
@@ -478,22 +652,28 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.7897,
+          "confidence_score": 0.7799,
           "faithfulness_score": 1.0,
-          "latency_ms": 48.62
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 319.78
         },
         "dense": {
           "top_docs": [
             "mlops_incident_runbook",
             "rag_architecture_guide",
-            "mlops_incident_runbook",
             "rag_architecture_guide",
-            "mlops_incident_runbook"
+            "mlops_incident_runbook",
+            "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.7897,
+          "confidence_score": 0.7799,
           "faithfulness_score": 1.0,
-          "latency_ms": 39.29
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 320.07
         },
         "hybrid": {
           "top_docs": [
@@ -504,9 +684,12 @@
             "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.7897,
+          "confidence_score": 0.7799,
           "faithfulness_score": 1.0,
-          "latency_ms": 75.62
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 229.93
         }
       }
     },
@@ -529,22 +712,28 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6354,
+          "confidence_score": 0.6307,
           "faithfulness_score": 1.0,
-          "latency_ms": 44.11
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 291.19
         },
         "dense": {
           "top_docs": [
             "mlops_incident_runbook",
             "mlops_incident_runbook",
             "mlops_incident_runbook",
-            "rag_architecture_guide",
-            "ai_governance_sop"
+            "mlops_incident_runbook",
+            "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6354,
+          "confidence_score": 0.6307,
           "faithfulness_score": 1.0,
-          "latency_ms": 42.86
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 194.3
         },
         "hybrid": {
           "top_docs": [
@@ -555,9 +744,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6354,
+          "confidence_score": 0.6307,
           "faithfulness_score": 1.0,
-          "latency_ms": 70.5
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 411.54
         }
       }
     },
@@ -580,22 +772,28 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6714,
+          "confidence_score": 0.6493,
           "faithfulness_score": 1.0,
-          "latency_ms": 46.32
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 291.51
         },
         "dense": {
           "top_docs": [
             "mlops_incident_runbook",
             "mlops_incident_runbook",
-            "mlops_incident_runbook",
             "rag_architecture_guide",
-            "mlops_incident_runbook"
+            "mlops_incident_runbook",
+            "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6714,
+          "confidence_score": 0.6493,
           "faithfulness_score": 1.0,
-          "latency_ms": 47.33
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 106.93
         },
         "hybrid": {
           "top_docs": [
@@ -603,12 +801,15 @@
             "mlops_incident_runbook",
             "mlops_incident_runbook",
             "rag_architecture_guide",
-            "mlops_incident_runbook"
+            "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6714,
+          "confidence_score": 0.6493,
           "faithfulness_score": 1.0,
-          "latency_ms": 68.55
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 477.54
         }
       }
     },
@@ -631,9 +832,12 @@
             "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.738,
+          "confidence_score": 0.7362,
           "faithfulness_score": 1.0,
-          "latency_ms": 40.74
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 316.13
         },
         "dense": {
           "top_docs": [
@@ -644,9 +848,12 @@
             "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.738,
+          "confidence_score": 0.7362,
           "faithfulness_score": 1.0,
-          "latency_ms": 40.15
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 192.73
         },
         "hybrid": {
           "top_docs": [
@@ -657,9 +864,12 @@
             "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.738,
+          "confidence_score": 0.7362,
           "faithfulness_score": 1.0,
-          "latency_ms": 85.58
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 653.13
         }
       }
     },
@@ -682,22 +892,28 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6354,
+          "confidence_score": 0.6284,
           "faithfulness_score": 1.0,
-          "latency_ms": 41.41
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 268.44
         },
         "dense": {
           "top_docs": [
             "rag_architecture_guide",
             "rag_architecture_guide",
             "rag_architecture_guide",
-            "mlops_incident_runbook",
-            "rag_architecture_guide"
+            "rag_architecture_guide",
+            "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.6354,
+          "confidence_score": 0.6284,
           "faithfulness_score": 1.0,
-          "latency_ms": 40.61
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 195.64
         },
         "hybrid": {
           "top_docs": [
@@ -708,9 +924,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.6354,
+          "confidence_score": 0.6284,
           "faithfulness_score": 1.0,
-          "latency_ms": 88.59
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 558.01
         }
       }
     },
@@ -733,9 +952,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.621,
+          "confidence_score": 0.5983,
           "faithfulness_score": 1.0,
-          "latency_ms": 39.42
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 228.08
         },
         "dense": {
           "top_docs": [
@@ -746,9 +968,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.621,
+          "confidence_score": 0.5983,
           "faithfulness_score": 1.0,
-          "latency_ms": 42.49
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 180.11
         },
         "hybrid": {
           "top_docs": [
@@ -759,9 +984,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.621,
+          "confidence_score": 0.5983,
           "faithfulness_score": 1.0,
-          "latency_ms": 98.6
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 256.64
         }
       }
     },
@@ -784,9 +1012,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.7563,
+          "confidence_score": 0.7442,
           "faithfulness_score": 1.0,
-          "latency_ms": 53.06
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 195.35
         },
         "dense": {
           "top_docs": [
@@ -797,9 +1028,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.7563,
+          "confidence_score": 0.7442,
           "faithfulness_score": 1.0,
-          "latency_ms": 45.5
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 151.13
         },
         "hybrid": {
           "top_docs": [
@@ -810,9 +1044,12 @@
             "mlops_incident_runbook"
           ],
           "abstained": false,
-          "confidence_score": 0.7563,
+          "confidence_score": 0.7442,
           "faithfulness_score": 1.0,
-          "latency_ms": 111.26
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 201.17
         }
       }
     },
@@ -835,9 +1072,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.6081,
-          "faithfulness_score": 0.9992,
-          "latency_ms": 37.99
+          "confidence_score": 0.597,
+          "faithfulness_score": 0.9989,
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 183.48
         },
         "dense": {
           "top_docs": [
@@ -848,9 +1088,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.6081,
-          "faithfulness_score": 0.9992,
-          "latency_ms": 41.32
+          "confidence_score": 0.597,
+          "faithfulness_score": 0.9989,
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 97.89
         },
         "hybrid": {
           "top_docs": [
@@ -861,9 +1104,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.6713,
-          "faithfulness_score": 0.9992,
-          "latency_ms": 86.04
+          "confidence_score": 0.6585,
+          "faithfulness_score": 0.9989,
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 155.25
         }
       }
     },
@@ -886,9 +1132,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6086,
+          "confidence_score": 0.5749,
           "faithfulness_score": 1.0,
-          "latency_ms": 42.72
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 163.96
         },
         "dense": {
           "top_docs": [
@@ -896,12 +1145,15 @@
             "cloud_security_policy",
             "indonesia_nlp_guidelines",
             "ai_governance_sop",
-            "uu_pdp_ringkasan"
+            "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.6086,
+          "confidence_score": 0.5749,
           "faithfulness_score": 1.0,
-          "latency_ms": 41.59
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 98.7
         },
         "hybrid": {
           "top_docs": [
@@ -912,9 +1164,12 @@
             "ai_governance_sop"
           ],
           "abstained": false,
-          "confidence_score": 0.6086,
+          "confidence_score": 0.5749,
           "faithfulness_score": 1.0,
-          "latency_ms": 69.55
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 162.53
         }
       }
     },
@@ -937,9 +1192,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.6136,
+          "confidence_score": 0.5954,
           "faithfulness_score": 1.0,
-          "latency_ms": 43.18
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 135.25
         },
         "dense": {
           "top_docs": [
@@ -950,9 +1208,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.6136,
+          "confidence_score": 0.5954,
           "faithfulness_score": 1.0,
-          "latency_ms": 43.08
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 122.55
         },
         "hybrid": {
           "top_docs": [
@@ -963,9 +1224,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.6136,
+          "confidence_score": 0.5954,
           "faithfulness_score": 1.0,
-          "latency_ms": 82.97
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 207.94
         }
       }
     },
@@ -988,9 +1252,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.7801,
+          "confidence_score": 0.7672,
           "faithfulness_score": 0.9994,
-          "latency_ms": 40.0
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 112.2
         },
         "dense": {
           "top_docs": [
@@ -1001,9 +1268,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.7801,
+          "confidence_score": 0.7672,
           "faithfulness_score": 0.9994,
-          "latency_ms": 40.83
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 161.86
         },
         "hybrid": {
           "top_docs": [
@@ -1014,9 +1284,12 @@
             "cloud_security_policy"
           ],
           "abstained": false,
-          "confidence_score": 0.7801,
+          "confidence_score": 0.7672,
           "faithfulness_score": 0.9994,
-          "latency_ms": 73.59
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 131.38
         }
       }
     },
@@ -1039,9 +1312,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.6411,
+          "confidence_score": 0.625,
           "faithfulness_score": 1.0,
-          "latency_ms": 48.48
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 172.32
         },
         "dense": {
           "top_docs": [
@@ -1052,9 +1328,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.6411,
+          "confidence_score": 0.559,
           "faithfulness_score": 1.0,
-          "latency_ms": 51.79
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 263.36
         },
         "hybrid": {
           "top_docs": [
@@ -1065,9 +1344,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.6411,
+          "confidence_score": 0.625,
           "faithfulness_score": 1.0,
-          "latency_ms": 82.8
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 123.68
         }
       }
     },
@@ -1090,22 +1372,28 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.7699,
+          "confidence_score": 0.7611,
           "faithfulness_score": 1.0,
-          "latency_ms": 45.95
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 152.94
         },
         "dense": {
           "top_docs": [
             "indonesia_nlp_guidelines",
-            "uu_pdp_ringkasan",
+            "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.7699,
+          "confidence_score": 0.7611,
           "faithfulness_score": 1.0,
-          "latency_ms": 48.04
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 304.55
         },
         "hybrid": {
           "top_docs": [
@@ -1116,9 +1404,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.7699,
+          "confidence_score": 0.7611,
           "faithfulness_score": 1.0,
-          "latency_ms": 76.35
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 143.27
         }
       }
     },
@@ -1141,9 +1432,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.5789,
+          "confidence_score": 0.5808,
           "faithfulness_score": 1.0,
-          "latency_ms": 45.8
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 130.17
         },
         "dense": {
           "top_docs": [
@@ -1154,9 +1448,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.5789,
+          "confidence_score": 0.5808,
           "faithfulness_score": 1.0,
-          "latency_ms": 43.77
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 270.99
         },
         "hybrid": {
           "top_docs": [
@@ -1167,9 +1464,12 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.5789,
+          "confidence_score": 0.5808,
           "faithfulness_score": 1.0,
-          "latency_ms": 69.31
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 174.7
         }
       }
     },
@@ -1192,35 +1492,44 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.4223,
+          "confidence_score": 0.3873,
           "faithfulness_score": 1.0,
-          "latency_ms": 46.21
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 122.12
         },
         "dense": {
           "top_docs": [
             "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines",
-            "cloud_security_policy",
+            "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.4223,
+          "confidence_score": 0.3873,
           "faithfulness_score": 1.0,
-          "latency_ms": 43.05
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 221.41
         },
         "hybrid": {
           "top_docs": [
             "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines",
             "indonesia_nlp_guidelines",
-            "uu_pdp_ringkasan",
-            "cloud_security_policy"
+            "indonesia_nlp_guidelines",
+            "indonesia_nlp_guidelines"
           ],
           "abstained": false,
-          "confidence_score": 0.4223,
+          "confidence_score": 0.3873,
           "faithfulness_score": 1.0,
-          "latency_ms": 78.58
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 259.09
         }
       }
     },
@@ -1243,9 +1552,12 @@
             "cloud_security_policy"
           ],
           "abstained": true,
-          "confidence_score": 0.2937,
+          "confidence_score": 0.2947,
           "faithfulness_score": 1.0,
-          "latency_ms": 28.92
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 123.86
         },
         "dense": {
           "top_docs": [
@@ -1256,22 +1568,28 @@
             "ai_governance_sop"
           ],
           "abstained": true,
-          "confidence_score": 0.3078,
+          "confidence_score": 0.2988,
           "faithfulness_score": 1.0,
-          "latency_ms": 29.75
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 102.03
         },
         "hybrid": {
           "top_docs": [
             "cloud_security_policy",
             "cloud_security_policy",
             "ai_governance_sop",
-            "ai_governance_sop",
-            "cloud_security_policy"
+            "cloud_security_policy",
+            "ai_governance_sop"
           ],
           "abstained": true,
-          "confidence_score": 0.2937,
+          "confidence_score": 0.2947,
           "faithfulness_score": 1.0,
-          "latency_ms": 63.32
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 201.88
         }
       }
     },
@@ -1294,9 +1612,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.5375,
+          "confidence_score": 0.5461,
           "faithfulness_score": 1.0,
-          "latency_ms": 40.27
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 215.24
         },
         "dense": {
           "top_docs": [
@@ -1307,9 +1628,12 @@
             "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.5375,
+          "confidence_score": 0.5461,
           "faithfulness_score": 1.0,
-          "latency_ms": 37.73
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 140.81
         },
         "hybrid": {
           "top_docs": [
@@ -1317,12 +1641,15 @@
             "rag_architecture_guide",
             "rag_architecture_guide",
             "rag_architecture_guide",
-            "ai_governance_sop"
+            "rag_architecture_guide"
           ],
           "abstained": false,
-          "confidence_score": 0.5375,
+          "confidence_score": 0.5461,
           "faithfulness_score": 1.0,
-          "latency_ms": 69.93
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 338.12
         }
       }
     },
@@ -1345,9 +1672,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6187,
+          "confidence_score": 0.6146,
           "faithfulness_score": 1.0,
-          "latency_ms": 37.66
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 154.35
         },
         "dense": {
           "top_docs": [
@@ -1358,9 +1688,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6187,
+          "confidence_score": 0.6146,
           "faithfulness_score": 1.0,
-          "latency_ms": 37.42
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 147.9
         },
         "hybrid": {
           "top_docs": [
@@ -1371,9 +1704,12 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": false,
-          "confidence_score": 0.6187,
+          "confidence_score": 0.6146,
           "faithfulness_score": 1.0,
-          "latency_ms": 67.34
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 309.55
         }
       }
     },
@@ -1391,35 +1727,44 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": true,
-          "confidence_score": 0.2167,
+          "confidence_score": 0.1884,
           "faithfulness_score": 1.0,
-          "latency_ms": 22.39
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 109.48
         },
         "dense": {
           "top_docs": [
             "uu_pdp_ringkasan",
+            "uu_pdp_ringkasan",
+            "uu_pdp_ringkasan",
             "indonesia_nlp_guidelines",
-            "uu_pdp_ringkasan",
-            "uu_pdp_ringkasan",
             "uu_pdp_ringkasan"
           ],
           "abstained": true,
-          "confidence_score": 0.2372,
+          "confidence_score": 0.1988,
           "faithfulness_score": 1.0,
-          "latency_ms": 25.43
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 106.95
         },
         "hybrid": {
           "top_docs": [
-            "indonesia_nlp_guidelines",
             "uu_pdp_ringkasan",
+            "indonesia_nlp_guidelines",
             "uu_pdp_ringkasan",
             "uu_pdp_ringkasan",
             "uu_pdp_ringkasan"
           ],
           "abstained": true,
-          "confidence_score": 0.2296,
+          "confidence_score": 0.2012,
           "faithfulness_score": 1.0,
-          "latency_ms": 55.08
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 239.62
         }
       }
     },
@@ -1440,9 +1785,12 @@
             "rag_architecture_guide"
           ],
           "abstained": true,
-          "confidence_score": 0.1431,
+          "confidence_score": 0.1173,
           "faithfulness_score": 1.0,
-          "latency_ms": 23.75
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 65.34
         },
         "dense": {
           "top_docs": [
@@ -1453,22 +1801,28 @@
             "rag_architecture_guide"
           ],
           "abstained": true,
-          "confidence_score": 0.2026,
+          "confidence_score": 0.1614,
           "faithfulness_score": 1.0,
-          "latency_ms": 67.48
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 124.69
         },
         "hybrid": {
           "top_docs": [
             "rag_architecture_guide",
             "rag_architecture_guide",
             "mlops_incident_runbook",
-            "rag_architecture_guide",
+            "uu_pdp_ringkasan",
             "rag_architecture_guide"
           ],
           "abstained": true,
-          "confidence_score": 0.2026,
+          "confidence_score": 0.1614,
           "faithfulness_score": 1.0,
-          "latency_ms": 52.15
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 300.62
         }
       }
     },
@@ -1489,22 +1843,28 @@
             "uu_pdp_ringkasan"
           ],
           "abstained": true,
-          "confidence_score": 0.2594,
+          "confidence_score": 0.2295,
           "faithfulness_score": 1.0,
-          "latency_ms": 24.51
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 142.13
         },
         "dense": {
           "top_docs": [
             "uu_pdp_ringkasan",
             "indonesia_nlp_guidelines",
-            "uu_pdp_ringkasan",
             "indonesia_nlp_guidelines",
+            "uu_pdp_ringkasan",
             "cloud_security_policy"
           ],
           "abstained": true,
-          "confidence_score": 0.2594,
+          "confidence_score": 0.2295,
           "faithfulness_score": 1.0,
-          "latency_ms": 76.44
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 99.5
         },
         "hybrid": {
           "top_docs": [
@@ -1512,12 +1872,15 @@
             "uu_pdp_ringkasan",
             "uu_pdp_ringkasan",
             "indonesia_nlp_guidelines",
-            "uu_pdp_ringkasan"
+            "indonesia_nlp_guidelines"
           ],
           "abstained": true,
-          "confidence_score": 0.2516,
+          "confidence_score": 0.2156,
           "faithfulness_score": 1.0,
-          "latency_ms": 71.11
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 319.28
         }
       }
     },
@@ -1534,22 +1897,28 @@
             "rag_architecture_guide"
           ],
           "abstained": true,
-          "confidence_score": 0.1455,
+          "confidence_score": 0.1309,
           "faithfulness_score": 1.0,
-          "latency_ms": 25.5
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 81.81
         },
         "dense": {
           "top_docs": [
             "rag_architecture_guide",
             "ai_governance_sop",
             "ai_governance_sop",
-            "rag_architecture_guide",
+            "ai_governance_sop",
             "rag_architecture_guide"
           ],
           "abstained": true,
-          "confidence_score": 0.197,
+          "confidence_score": 0.1591,
           "faithfulness_score": 1.0,
-          "latency_ms": 40.61
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 146.07
         },
         "hybrid": {
           "top_docs": [
@@ -1557,12 +1926,15 @@
             "rag_architecture_guide",
             "ai_governance_sop",
             "ai_governance_sop",
-            "rag_architecture_guide"
+            "ai_governance_sop"
           ],
           "abstained": true,
-          "confidence_score": 0.1745,
+          "confidence_score": 0.153,
           "faithfulness_score": 1.0,
-          "latency_ms": 56.75
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 248.22
         }
       }
     },
@@ -1581,35 +1953,44 @@
             "mlops_incident_runbook"
           ],
           "abstained": true,
-          "confidence_score": 0.2365,
+          "confidence_score": 0.2215,
           "faithfulness_score": 1.0,
-          "latency_ms": 22.02
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 119.14
         },
         "dense": {
           "top_docs": [
+            "ai_governance_sop",
             "mlops_incident_runbook",
             "ai_governance_sop",
             "mlops_incident_runbook",
-            "rag_architecture_guide",
-            "ai_governance_sop"
+            "mlops_incident_runbook"
           ],
           "abstained": true,
-          "confidence_score": 0.2433,
+          "confidence_score": 0.2215,
           "faithfulness_score": 1.0,
-          "latency_ms": 27.48
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 105.0
         },
         "hybrid": {
           "top_docs": [
-            "mlops_incident_runbook",
             "ai_governance_sop",
             "mlops_incident_runbook",
-            "rag_architecture_guide",
-            "ai_governance_sop"
+            "mlops_incident_runbook",
+            "ai_governance_sop",
+            "mlops_incident_runbook"
           ],
           "abstained": true,
-          "confidence_score": 0.2433,
+          "confidence_score": 0.2215,
           "faithfulness_score": 1.0,
-          "latency_ms": 58.18
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 215.67
         }
       }
     },
@@ -1630,35 +2011,44 @@
             "indonesia_nlp_guidelines"
           ],
           "abstained": true,
-          "confidence_score": 0.2746,
+          "confidence_score": 0.2717,
           "faithfulness_score": 1.0,
-          "latency_ms": 24.72
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 89.45
         },
         "dense": {
           "top_docs": [
             "cloud_security_policy",
-            "uu_pdp_ringkasan",
             "cloud_security_policy",
+            "uu_pdp_ringkasan",
             "uu_pdp_ringkasan",
             "uu_pdp_ringkasan"
           ],
           "abstained": true,
-          "confidence_score": 0.2746,
+          "confidence_score": 0.2717,
           "faithfulness_score": 1.0,
-          "latency_ms": 31.74
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 120.2
         },
         "hybrid": {
           "top_docs": [
             "cloud_security_policy",
             "cloud_security_policy",
-            "indonesia_nlp_guidelines",
             "cloud_security_policy",
-            "cloud_security_policy"
+            "cloud_security_policy",
+            "indonesia_nlp_guidelines"
           ],
           "abstained": true,
-          "confidence_score": 0.2746,
+          "confidence_score": 0.2717,
           "faithfulness_score": 1.0,
-          "latency_ms": 53.56
+          "citation_precision": 1.0,
+          "numeric_grounding_rate": 1.0,
+          "violations": [],
+          "latency_ms": 307.86
         }
       }
     }

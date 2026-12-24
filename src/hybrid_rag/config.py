@@ -85,6 +85,9 @@ class Settings(BaseModel):
     candidate_pool_size: int = Field(default=25, ge=5, le=200)
     bm25_k1: float = Field(default=1.5, ge=0.1, le=5.0)
     bm25_b: float = Field(default=0.75, ge=0.0, le=1.0)
+    enable_multi_view: bool = Field(default=True)
+    use_mmr: bool = Field(default=False)
+    mmr_lambda: float = Field(default=0.75, ge=0.0, le=1.0)
 
     # Grounding & Abstention controls
     min_confidence_threshold: float = Field(default=0.32, ge=0.0, le=1.0)
@@ -134,6 +137,9 @@ class Settings(BaseModel):
             candidate_pool_size=_env_int("RAG_CANDIDATE_POOL_SIZE", 25),
             bm25_k1=_env_float("RAG_BM25_K1", 1.5),
             bm25_b=_env_float("RAG_BM25_B", 0.75),
+            enable_multi_view=_env_bool("RAG_ENABLE_MULTI_VIEW", True),
+            use_mmr=_env_bool("RAG_USE_MMR", False),
+            mmr_lambda=_env_float("RAG_MMR_LAMBDA", 0.75),
             min_confidence_threshold=_env_float("RAG_MIN_CONFIDENCE_THRESHOLD", 0.32),
             min_term_coverage=_env_float("RAG_MIN_TERM_COVERAGE", 0.22),
             min_dense_similarity=_env_float("RAG_MIN_DENSE_SIMILARITY", 0.16),

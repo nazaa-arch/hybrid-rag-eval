@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hybrid-rag-eval"
-version = "0.1.0"
-description = "Production Hybrid RAG Engine with Okapi BM25 + Dense Vector retrieval, RRF, Cross-Signal Reranking, strict citation grounding, automatic abstention, SSE streaming, and automated evaluation."
+version = "0.2.0"
+description = "Production Hybrid RAG Engine with Okapi BM25 + Multi-View Dense Vector retrieval, RRF, Cross-Signal Reranking, MMR diversity, strict citation & numeric grounding auditor, automatic abstention, SSE streaming, and statistical evaluation with CI quality gates."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"

@@ -15,6 +15,8 @@ from hybrid_rag.retrieval import (
     GeminiEmbeddingBackend,
     HybridRetriever,
     LocalSVDEmbeddingBackend,
+    MMRDiversityReranker,
+    MultiViewVectorRetriever,
     ReciprocalRankFusion,
 )
 from hybrid_rag.schemas import Chunk, RetrievalHit
@@ -202,3 +204,124 @@ async def test_gemini_auth_uses_header_not_url_query_param(
         assert secret_key not in url
         assert "key=" not in url
         assert headers.get("x-goog-api-key") == secret_key
+
+
+def test_rrf_fuse_many_and_configurable_k() -> None:
+    rrf_default = ReciprocalRankFusion(k=60)
+    rrf_sharp = ReciprocalRankFusion(k=10)
+
+    list_a = [(0, 10.0), (1, 9.0), (2, 8.0)]
+    list_b = [(2, 0.9), (0, 0.8), (3, 0.7)]
+    list_c = [(2, 0.95), (1, 0.5)]
+
+    fused = rrf_default.fuse_many([list_a, list_b, list_c], weights=[1.0, 1.0, 1.5])
+    # Doc 2 appears in all 3 lists (rank 3, 1, 1 with 1.5x weight) -> top ranked
+    assert fused[0][0] == 2
+    expected_doc2 = (1.0 / 63.0) + (1.0 / 61.0) + (1.5 / 61.0)
+    assert abs(fused[0][1] - expected_doc2) < 1e-6
+
+    # Smaller k produces higher rank-1 score contribution
+    fused_sharp = rrf_sharp.fuse_many([list_a, list_b])
+    assert fused_sharp[0][1] > fused[0][1]
+
+    with pytest.raises(ValueError, match="weights length"):
+        rrf_default.fuse_many([list_a, list_b], weights=[1.0])
+
+
+def test_multi_view_vector_retriever_scores_body_header_and_entity() -> None:
+    chunks = [
+        Chunk(
+            chunk_id="c000",
+            doc_id="sla_doc",
+            title="API Latency SLA",
+            section="Targets",
+            text="The service targets p99 latency under 120ms with 99.99% uptime.",
+        ),
+        Chunk(
+            chunk_id="c001",
+            doc_id="hr_doc",
+            title="Leave Policy",
+            section="Annual Leave",
+            text="Employees receive 15 days of paid vacation per calendar year.",
+        ),
+        Chunk(
+            chunk_id="c002",
+            doc_id="sec_doc",
+            title="Encryption Standard",
+            section="KMS Rotation",
+            text="Keys use AES-256-GCM and rotate every 90 days automatically.",
+        ),
+    ]
+    mv = MultiViewVectorRetriever(enable_multi_view=True)
+    embs = mv.fit(chunks)
+    assert embs.shape[0] == 3
+    assert set(mv.view_embeddings.keys()) == {"body", "header", "entity"}
+
+    views = mv.score_views("AES-256-GCM KMS rotation 90")
+    assert set(views.keys()) == {"body", "header", "entity"}
+    ranked = mv.search("AES-256-GCM KMS rotation 90", top_k=3)
+    assert ranked[0][0] == 2
+
+
+def test_mmr_diversity_reranker_demotes_near_duplicates() -> None:
+    chunks = [
+        Chunk(
+            chunk_id="c000",
+            doc_id="d1",
+            title="Drift Guide",
+            section="PSI",
+            text="Critical data drift occurs when PSI exceeds 0.25 and triggers immediate retraining.",
+        ),
+        Chunk(
+            chunk_id="c001",
+            doc_id="d1_dup",
+            title="Drift Guide Copy",
+            section="PSI",
+            text="Critical data drift occurs when PSI exceeds 0.25 and triggers immediate retraining.",
+        ),
+        Chunk(
+            chunk_id="c002",
+            doc_id="d2",
+            title="Runbook",
+            section="Rollback",
+            text="Rollback the shadow deployment to the previous stable model version in MLflow.",
+        ),
+    ]
+    # Near-identical vectors for c000 and c001; orthogonal vector for c002
+    embeddings = np.array(
+        [
+            [1.0, 0.0],
+            [0.999, 0.044],
+            [0.0, 1.0],
+        ],
+        dtype=np.float32,
+    )
+    candidates = [
+        (0, RetrievalHit(chunk=chunks[0], rank=1, score=0.95)),
+        (1, RetrievalHit(chunk=chunks[1], rank=2, score=0.94)),
+        (2, RetrievalHit(chunk=chunks[2], rank=3, score=0.80)),
+    ]
+
+    # Without diversity (lambda=1.0), near-duplicate stays at rank 2
+    mmr_pure_rel = MMRDiversityReranker(lambda_mult=1.0)
+    pure_hits = mmr_pure_rel.rerank(candidates, embeddings=embeddings, top_k=2)
+    assert [h.chunk.chunk_id for h in pure_hits] == ["c000", "c001"]
+
+    # With diversity (lambda=0.5), distinct chunk c002 is promoted over near-duplicate c001
+    mmr_div = MMRDiversityReranker(lambda_mult=0.5)
+    div_hits = mmr_div.rerank(candidates, embeddings=embeddings, top_k=2)
+    assert [h.chunk.chunk_id for h in div_hits] == ["c000", "c002"]
+    assert [h.rank for h in div_hits] == [1, 2]
+
+
+def test_hybrid_retriever_with_mmr_enabled(populated_engine: HybridRAGEngine) -> None:
+    hits = populated_engine.retriever.retrieve(
+        "What PSI thresholds define amber and critical data drift?",
+        mode="hybrid",
+        top_k=5,
+        use_mmr=True,
+        mmr_lambda=0.6,
+    )
+    assert len(hits) == 5
+    assert hits[0].chunk.doc_id == "mlops_incident_runbook"
+    assert [h.rank for h in hits] == [1, 2, 3, 4, 5]

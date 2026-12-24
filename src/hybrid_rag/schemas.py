@@ -9,6 +9,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator
 
 RetrievalMode = Literal["hybrid", "bm25", "dense"]
+AuditFlagType = Literal["UNSUPPORTED_NUMBER", "INVALID_CITATION", "UNCITED_CLAIM"]
 
 SAFE_DOC_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$")
 
@@ -97,6 +98,30 @@ class Citation(BaseModel):
     support_score: float = Field(ge=0.0, le=1.0)
 
 
+class GroundingViolation(BaseModel):
+    """Structured audit violation detected during strict citation/numeric grounding."""
+
+    code: AuditFlagType
+    claim: str
+    detail: str
+    cited_keys: list[str] = Field(default_factory=list)
+    unsupported_values: list[str] = Field(default_factory=list)
+
+
+class ClaimAudit(BaseModel):
+    """Per-claim citation and numeric grounding audit breakdown."""
+
+    claim: str
+    cited_keys: list[str] = Field(default_factory=list)
+    valid_citations: list[str] = Field(default_factory=list)
+    invalid_citations: list[str] = Field(default_factory=list)
+    extracted_numbers: list[str] = Field(default_factory=list)
+    unsupported_numbers: list[str] = Field(default_factory=list)
+    support_score: float = Field(ge=0.0, le=1.0)
+    numeric_grounded: bool = True
+    flags: list[AuditFlagType] = Field(default_factory=list)
+
+
 class IngestTextRequest(BaseModel):
     """JSON payload for ingesting raw text or markdown into the index."""
 
@@ -122,12 +147,14 @@ class IngestResponse(BaseModel):
 
 
 class QueryRequest(BaseModel):
-    """RAG query request supporting selectable retrieval modes."""
+    """RAG query request supporting selectable retrieval modes and MMR diversity."""
 
     query: str = Field(..., min_length=2, max_length=2000)
     mode: RetrievalMode = "hybrid"
     top_k: int = Field(default=5, ge=1, le=20)
     min_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    use_mmr: bool = False
+    mmr_lambda: float = Field(default=0.75, ge=0.0, le=1.0)
 
 
 class LatencyBreakdown(BaseModel):
@@ -150,10 +177,14 @@ class QueryResponse(BaseModel):
     abstention_reason: str | None = None
     confidence_score: float = Field(ge=0.0, le=1.0)
     faithfulness_score: float = Field(ge=0.0, le=1.0)
+    citation_precision: float = Field(default=1.0, ge=0.0, le=1.0)
+    numeric_grounding_rate: float = Field(default=1.0, ge=0.0, le=1.0)
     supported_claims: int = 0
     total_claims: int = 0
     provider: str = "extractive-grounded"
     citations: list[Citation] = Field(default_factory=list)
+    violations: list[GroundingViolation] = Field(default_factory=list)
+    claim_audits: list[ClaimAudit] = Field(default_factory=list)
     hits: list[RetrievalHit] = Field(default_factory=list)
     latency: LatencyBreakdown = Field(default_factory=LatencyBreakdown)
 
@@ -170,28 +201,46 @@ class HealthResponse(BaseModel):
     index_dir: str
 
 
+class ConfidenceInterval(BaseModel):
+    """95% confidence interval (Wilson score for proportions, bootstrap for continuous metrics)."""
+
+    low: float = Field(ge=0.0, le=1.0)
+    high: float = Field(ge=0.0, le=1.0)
+    method: Literal["wilson", "bootstrap"] = "wilson"
+
+
 class ModeEvalMetrics(BaseModel):
-    """Aggregated evaluation metrics for a single retrieval mode."""
+    """Aggregated evaluation metrics for a single retrieval mode with 95% CIs."""
 
     mode: RetrievalMode
     recall_at_3: float
     recall_at_5: float
+    precision_at_3: float = 0.0
+    precision_at_5: float = 0.0
     mrr: float
     ndcg_at_5: float
+    citation_precision: float = 1.0
     citation_faithfulness: float
+    numeric_grounding_rate: float = 1.0
     keyword_answer_recall: float
     abstention_accuracy: float
     abstention_precision: float
     abstention_recall: float
     latency_p50_ms: float
     latency_p95_ms: float
+    recall_at_5_ci: ConfidenceInterval | None = None
+    mrr_ci: ConfidenceInterval | None = None
+    ndcg_at_5_ci: ConfidenceInterval | None = None
+    citation_precision_ci: ConfidenceInterval | None = None
+    numeric_grounding_ci: ConfidenceInterval | None = None
+    abstention_accuracy_ci: ConfidenceInterval | None = None
 
 
 class EvalSummary(BaseModel):
     """Complete benchmark report comparing BM25, Dense, and Hybrid modes."""
 
     generated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
-    dataset_name: str = "hybrid-rag-eval-bilingual-v1"
+    dataset_name: str = "hybrid-rag-eval-bilingual-v2"
     total_queries: int
     answerable_queries: int
     unanswerable_queries: int

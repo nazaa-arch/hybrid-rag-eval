@@ -47,6 +47,8 @@ class HybridRAGEngine:
             rrf_k=self.settings.rrf_k,
             candidate_pool_size=self.settings.candidate_pool_size,
             embedding_backend=self.embedding_backend,
+            enable_multi_view=self.settings.enable_multi_view,
+            mmr_lambda=self.settings.mmr_lambda,
         )
         self.grounding = GroundingEngine(
             min_confidence_threshold=self.settings.min_confidence_threshold,
@@ -194,10 +196,13 @@ class HybridRAGEngine:
         language = detect_language(request.query)
 
         t_ret0 = time.perf_counter()
+        use_mmr = request.use_mmr or self.settings.use_mmr
         hits = self.retriever.retrieve(
             request.query,
             mode=request.mode,
             top_k=request.top_k,
+            use_mmr=use_mmr,
+            mmr_lambda=request.mmr_lambda,
         )
         retrieval_ms = (time.perf_counter() - t_ret0) * 1000.0
 
@@ -263,10 +268,14 @@ class HybridRAGEngine:
             abstention_reason=None,
             confidence_score=decision.confidence_score,
             faithfulness_score=verification.faithfulness_score,
+            citation_precision=verification.citation_precision,
+            numeric_grounding_rate=verification.numeric_grounding_rate,
             supported_claims=verification.supported_claims,
             total_claims=verification.total_claims,
             provider=self.provider.name,
             citations=verification.citations,
+            violations=verification.violations,
+            claim_audits=verification.claim_audits,
             hits=hits,
             latency=LatencyBreakdown(
                 retrieval_ms=round(retrieval_ms, 2),
@@ -284,10 +293,13 @@ class HybridRAGEngine:
         language = detect_language(request.query)
 
         t_ret0 = time.perf_counter()
+        use_mmr = request.use_mmr or self.settings.use_mmr
         hits = self.retriever.retrieve(
             request.query,
             mode=request.mode,
             top_k=request.top_k,
+            use_mmr=use_mmr,
+            mmr_lambda=request.mmr_lambda,
         )
         retrieval_ms = (time.perf_counter() - t_ret0) * 1000.0
 
@@ -373,10 +385,14 @@ class HybridRAGEngine:
             abstention_reason=None,
             confidence_score=decision.confidence_score,
             faithfulness_score=verification.faithfulness_score,
+            citation_precision=verification.citation_precision,
+            numeric_grounding_rate=verification.numeric_grounding_rate,
             supported_claims=verification.supported_claims,
             total_claims=verification.total_claims,
             provider=self.provider.name,
             citations=verification.citations,
+            violations=verification.violations,
+            claim_audits=verification.claim_audits,
             hits=hits,
             latency=LatencyBreakdown(
                 retrieval_ms=round(retrieval_ms, 2),

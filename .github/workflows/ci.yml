@@ -38,5 +38,5 @@ jobs:
       - name: Run unit & API integration tests
         run: pytest -v
 
-      - name: Run automated RAG evaluation benchmark
-        run: python eval/run_eval.py
+      - name: Run automated RAG evaluation benchmark & CI quality gate
+        run: python eval/run_eval.py --min-mrr 0.90 --min-grounding 0.95
